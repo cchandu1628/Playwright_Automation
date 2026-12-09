@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { LoginPage } from "../pages/LoginPage";
 import { LogoutPage } from "../pages/LogoutPage";
+import { AddToCartPage } from "../pages/AddToCartPage";
 
 test.beforeEach(async ({ page }) => {
   const loginpage = new LoginPage(page);
@@ -11,10 +12,19 @@ test.beforeEach(async ({ page }) => {
 
 test("Login and verify product", async ({ page }) => {
   const loginpage = new LoginPage(page);
-  loginpage.loginverification();
+  await loginpage.loginverification();
 });
 
-test("Logout and verify login page", async ({ page }) => {
+test("Verify add to cart functionality", async ({ page }) => {
+  const addToCart = new AddToCartPage(page);
+  await addToCart.addProductToCart();
+  await addToCart.cartItems();
+  await addToCart.checkOut();
+  await addToCart.orderDetails();
+  await addToCart.backToHomePage();
+});
+
+test.afterEach("Logout and verify login page", async ({ page }) => {
   const logoutPage = new LogoutPage(page);
 
   await logoutPage.logout();
