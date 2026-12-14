@@ -17,7 +17,11 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
 
   // HTML report
-  reporter: "html",
+  reporter: [
+    ["list"],
+    ["html"],
+    ["allure-playwright", { outputFolder: "allure-results" }],
+  ],
 
   // Global settings
   use: {

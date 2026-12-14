@@ -1,0 +1,3 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"","26045","Verify add to cart functionality","chromium","2026-12-11","passed","2026-12-11","","LoginSauceDemo.spec.ts","",""
+"","15637","Login and verify product","chromium","2026-12-11","passed","2026-12-11","","LoginSauceDemo.spec.ts","",""

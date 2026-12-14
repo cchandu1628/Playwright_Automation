@@ -1,0 +1,1 @@
+[{"uid":"66b4350db99d5dba","name":"Login and verify product","time":{"start":1796961429919,"stop":1796961445556,"duration":15637},"status":"passed","severity":"normal"},{"uid":"cb958a5f36442801","name":"Verify add to cart functionality","time":{"start":1796961429930,"stop":1796961455975,"duration":26045},"status":"passed","severity":"normal"}]

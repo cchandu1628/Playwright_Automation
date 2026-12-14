@@ -14,12 +14,10 @@ export class AddToCartPage {
   readonly verifyOrderDetails: Locator;
   readonly finishBtn: Locator;
   readonly backToHomeBtn: Locator;
-
   readonly verifyOrderConfirmation: Locator;
 
   constructor(page: Page) {
     this.page = page;
-
     this.addProduct = page.locator("#add-to-cart-sauce-labs-backpack");
     this.cartLink = page.locator(".shopping_cart_link");
     this.verifyProduct = page.locator(".inventory_item_name");
@@ -30,9 +28,7 @@ export class AddToCartPage {
     this.postalCode = page.locator("#postal-code");
     this.continueBtn = page.locator("#continue");
     this.verifyOrderDetails = page.locator(".summary_total_label");
-
     this.finishBtn = page.locator("#finish");
-
     this.verifyOrderConfirmation = page.getByText("Thank you for your order!");
     this.backToHomeBtn = page.locator("#back-to-products");
   }
