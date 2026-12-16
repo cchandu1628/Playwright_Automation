@@ -1,48 +1,49 @@
-import { test, expect } from "@playwright/test";
-import { LoginPage } from "../pages/LoginPage";
-import { LogoutPage } from "../pages/LogoutPage";
-import { AddToCartPage } from "../pages/AddToCartPage";
 import * as allure from "allure-js-commons";
+import { test, expect } from "../fixtures/baseTest";
 
-test.beforeEach(async ({ page }) => {
-  const loginpage = new LoginPage(page);
-
+test.beforeEach(async ({ loginPage }) => {
   await allure.description("Launch and verify login");
   await allure.step("Hit the url", async () => {
-    await loginpage.goto();
+    await loginPage.goto();
   });
   await allure.step("Enter Login credentials", async () => {
-    await loginpage.login("standard_user", "secret_sauce");
+    await loginPage.login("standard_user", "secret_sauce");
   });
 });
 
-test("Login and verify product", async ({ page }) => {
-  const loginpage = new LoginPage(page);
+test("Login and verify product", async ({ loginPage }) => {
   await allure.description("Verify Products");
   await allure.step("Product should be displayed", async () => {
-    await loginpage.loginverification();
+    await loginPage.loginverification();
   });
 });
 
-test("Verify add to cart functionality", async ({ page }) => {
-  const addToCart = new AddToCartPage(page);
-
+test("Verify add to cart functionality", async ({ addToCartPage }) => {
   await allure.description("Verify add to cart functionality");
   await allure.step("Add product to cart", async () => {
-    await addToCart.addProductToCart();
+    await addToCartPage.addProductToCart();
   });
   await allure.step("Verify products in cartItems page", async () => {
-    await addToCart.cartItems();
+    await addToCartPage.cartItems();
   });
 
-  await addToCart.checkOut();
-  await addToCart.orderDetails();
-  await addToCart.backToHomePage();
+  await allure.step(
+    "Checkout cart items and enter address details",
+    async () => {
+      await addToCartPage.checkOut();
+    },
+  );
+  await allure.step("Verifying order details", async () => {
+    await addToCartPage.orderDetails();
+  });
+  await allure.step("Back to Home Page functionality", async () => {
+    await addToCartPage.backToHomePage();
+  });
 });
 
-test.afterEach("Logout and verify login page", async ({ page }) => {
-  const logoutPage = new LogoutPage(page);
-
-  await logoutPage.logout();
-  await logoutPage.logoutVerification();
+test.afterEach("Logout and verify login page", async ({ logoutPage }) => {
+  await allure.step("Verifying logout functionality", async () => {
+    await logoutPage.logout();
+    await logoutPage.logoutVerification();
+  });
 });
