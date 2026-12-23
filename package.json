@@ -19,5 +19,8 @@
     "@types/node": "^26.6.11",
     "allure-commandline": "^2.46.2",
     "allure-playwright": "^3.16.0"
+  },
+  "dependencies": {
+    "xlsx": "^0.18.5"
   }
 }
